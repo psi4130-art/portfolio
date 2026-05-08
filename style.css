@@ -24,8 +24,9 @@ html {
 
 body {
     font-family: 'Inter', sans-serif;
+    font-size: 18px; /* Increased base size */
     color: var(--text-main);
-    line-height: 1.6;
+    line-height: 1.7; /* Better readability */
     background-color: var(--bg-white);
     background-image: 
         linear-gradient(var(--grid-color) 1px, transparent 1px),
@@ -37,8 +38,9 @@ body {
 h1, h2, h3 {
     font-family: 'Playfair Display', serif; /* Serif for that specific look */
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 1.2; /* Adjusted for better spacing */
     text-transform: uppercase;
+    overflow-wrap: break-word;
 }
 
 ul {
@@ -185,16 +187,24 @@ nav.scrolled {
 .hero-content {
     position: relative;
     z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex; /* Changed from grid to flex for better control */
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 4rem;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 300px;
+    z-index: 2;
 }
 
 .hero h1 {
     font-size: clamp(3rem, 10vw, 6rem);
     margin-bottom: 2rem;
     color: #000;
+    line-height: 1.2; /* Increased from 1.1 */
 }
 
 .hero .serif {
@@ -203,13 +213,23 @@ nav.scrolled {
     font-weight: 400;
     text-transform: none;
     display: block;
-    margin-bottom: -0.5em;
+    margin-bottom: -0.2em; /* Reduced negative margin from -0.5em */
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+    max-width: 700px;
+    color: var(--text-main);
 }
 
 .hero-image {
-    width: 100%;
+    flex: 1;
+    min-width: 300px;
     filter: grayscale(1) contrast(1.2);
-    box-shadow: 40px 40px 0 var(--bg-light);
+    position: relative;
+    z-index: 1;
 }
 
 .hero-image img {
@@ -222,6 +242,7 @@ nav.scrolled {
     font-size: clamp(3rem, 8vw, 5rem);
     text-align: right;
     margin-bottom: 4rem;
+    line-height: 1.2; /* Prevent overlap */
 }
 
 .section-header h2 span {
@@ -239,9 +260,10 @@ nav.scrolled {
 
 .step-item {
     display: flex;
-    align-items: flex-start;
-    gap: 2rem;
-    padding: 4rem 0;
+    align-items: center; /* Center vertically to avoid overlap */
+    flex-wrap: wrap; /* Wrap on smaller screens */
+    gap: 3rem;
+    padding: 6rem 0;
     border-top: 1px solid var(--grid-color);
     position: relative;
 }
@@ -268,13 +290,13 @@ nav.scrolled {
 .step-content h3 {
     font-family: 'Inter', sans-serif;
     font-weight: 900;
-    font-size: 1.25rem;
+    font-size: 1.5rem; /* Increased from 1.25rem */
     margin-bottom: 1rem;
 }
 
 .step-content p {
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 1.1rem; /* Increased from 0.9rem */
 }
 
 .step-image {
@@ -294,6 +316,25 @@ nav.scrolled {
 
 .offset-2 {
     margin-left: 40%;
+}
+
+@media (max-width: 768px) {
+    .offset-1, .offset-2 {
+        margin-left: 0;
+    }
+    
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .line-pattern {
+        width: 100%;
+    }
+    
+    .section-header h2.serif {
+        text-align: left;
+    }
 }
 
 /* About Section */
@@ -331,7 +372,7 @@ nav.scrolled {
 }
 
 .philosophy {
-    font-size: 1.1rem;
+    font-size: 1.25rem; /* Increased from 1.1rem */
     color: var(--text-muted);
     margin-bottom: 2.5rem;
 }
